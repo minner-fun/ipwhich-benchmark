@@ -108,6 +108,18 @@ python3 scripts/scan_secrets.py --fail-on-match \
 
 ---
 
+## 公开实测数据集与 AI / MCP 实时接入
+
+本引擎在家庭宽带产出的脱敏汇总结果已实时发布在 [ipwhich.com](https://ipwhich.com)，并向开发者、大模型与 AI Agent 开放免费只读读取通道（均已通过零明文 IP / 零凭据脱敏审计）：
+
+- **LLM 直读文档**：[`https://ipwhich.com/llms.txt`](https://ipwhich.com/llms.txt) · [`https://ipwhich.com/llms-full.txt`](https://ipwhich.com/llms-full.txt)
+- **结构化 JSON 快照**：[`https://ipwhich.com/catalog.json`](https://ipwhich.com/catalog.json)
+- **OpenAPI 3.1 规范**：[`https://ipwhich.com/openapi.json`](https://ipwhich.com/openapi.json)（`/api/v1/recommend`、`/api/v1/merchants/{id}`、`/api/v1/plans`）
+- **公开只读 MCP 端点**：`https://ipwhich.com/api/mcp`（Streamable HTTP JSON-RPC 2.0，提供 `recommend_proxy`、`get_merchant_benchmark`、`search_plans` 三个工具）
+- **实测横评报告与接口文档**：[`https://ipwhich.com/guides/2026-home-broadband-benchmark/`](https://ipwhich.com/guides/2026-home-broadband-benchmark/) · [`https://ipwhich.com/about/#ai-access`](https://ipwhich.com/about/#ai-access)
+
+---
+
 ## 隐私与合规边界
 
 - 本仓库仅包含中立的代理服务质量与可用性测试脚本，不包含任何客户端分发、订阅链接、付费节点或绕过风控/验证码的代码。
